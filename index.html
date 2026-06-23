@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OUTPOST // Zombie Defense</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <div class="wrap">
+    <div class="hud">
+      <div class="title-block">
+        <h1>ZOMBIE SHOOTER GAME <span>//SURVIVAL GAME</span></h1>
+        <div class="sub"></div>
+      </div>
+      <div class="round-tag" id="roundTag">ROUND 01</div>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat hp">
+        <div class="label">HEALTH</div>
+        <div class="value" id="hpVal">100</div>
+        <div class="bar-bg"></div><div class="bar-fill" id="hpBar" style="width:100%"></div>
+      </div>
+      <div class="stat res">
+        <div class="label">Materials</div>
+        <div class="value" id="resVal">60</div>
+        <div class="bar-bg"></div><div class="bar-fill" id="resBar" style="width:100%"></div>
+      </div>
+      <div class="stat ammo">
+        <div class="label">Ammo</div>
+        <div class="value" id="ammoVal">10</div>
+        <div class="bar-bg"></div><div class="bar-fill" id="ammoBar" style="width:100%;background:var(--cyan);"></div>
+      </div>
+      <div class="stat mode" id="modeStat">
+        <div class="label">Mode</div>
+        <div class="value" id="modeVal">NORMAL</div>
+        <div class="bar-bg"></div><div class="bar-fill" id="modeBar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="board-frame">
+      <div id="board"></div>
+    </div>
+
+    <div class="build-banner" id="buildBanner" style="display:none;">
+      <div class="ring" id="buildRing" style="--pct:100"><span id="buildSecs">20</span></div>
+      <div class="msg">Build phase-Zombies comimg for you protect yourself<b id="zombieCountMsg"></b></div>
+    </div>
+
+    <div class="legend">
+      <span><span class="key">W A S D</span>Move</span>
+      <span><span class="key">B</span>Build</span>
+      <span><span class="key">N</span>Normal</span>
+      <span><span class="key">M</span>Erase</span>
+      <span><span class="key">SPACE</span>Fire</span>
+      <span><span class="key">Q</span>Quit</span>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="startOverlay">
+  <div class="panel-box">
+    <h2>ZOMBIE SHOOTER GAME // SURVIVAL GAME</h2>
+    <p>You are all alone in this world of Zombies protect youself by building walls and shoot Zombies</p>
+    <div class="rules">
+      <b>Build phase</b> — place barricades (<span class="k">B</span>) before the timer runs out. Switch to erase (<span class="k">M</span>) to reclaim materials, or normal (<span class="k">N</span>) to just move.<br><br>
+      <b>Wave phase</b> — move with <span class="k">W</span><span class="k">A</span><span class="k">S</span><span class="k">D</span>, aim by facing a direction, and fire with <span class="k">SPACE</span>. Zombies path around your walls, so build a maze, not just a box.<br><br>
+      <b>Between rounds</b> you get +10 ammo and +60 materials, and the next wave hits harder.
+    </div>
+    <button class="btn" id="startBtn">start</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="endOverlay">
+  <div class="panel-box lose">
+    <h2 id="endTitle">You Lost</h2>
+    <p id="endMsg">The line broke.</p>
+    <div class="stat-line" id="endStats">Survived 1 round</div>
+    <button class="btn" id="restartBtn">restart</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
